@@ -1,6 +1,6 @@
 # Genshin Impact - Dialogue Auto-Skip
 
-[![Build Windows executable](https://github.com/silverwolfceh/genshin-dialogue-autoskip/actions/workflows/build-exe.yml/badge.svg)](https://github.com/silverwolfceh/genshin-dialogue-autoskip/actions/workflows/build-exe.yml)
+[![Build Windows executable](https://github.com/silverwolfceh/genshin-dialogue-autoskip/actions/workflows/build-exe.yml/badge.svg)](https://github.com/silverwolfceh/genshin-dialogue-autoskip/actions/workflows/build-exe.yml) 
 
 > **⚠️ DISCLAIMER**: Using third-party software with Genshin Impact is against the game's Terms of Service. Use this tool at your own risk. The developers of this script are not responsible for any consequences, including potential account bans.
 
@@ -92,6 +92,13 @@ The script includes human-like behavior patterns with randomized timing and occa
    ```bash
    uv run autoskip_dialogue.py
    ```
+### Option 3: Ready to run
+
+This binary is built directly with github workflow action. Download it below:
+
+1. **Window version** [Download here](https://github.com/silverwolfceh/genshin-dialogue-autoskip/releases/download/auto-build/genshin-dialogue-autoskip.exe)
+2. **Linux version**  TBD
+3. **Macos version**  TBD
 
 ## 📖 Usage
 
