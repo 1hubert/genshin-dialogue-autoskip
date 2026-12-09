@@ -52,3 +52,38 @@ jobs:
           path: dist/genshin-dialogue-autoskip.exe
           if-no-files-found: error
           retention-days: 30
+
+  publish:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Download executable
+        uses: actions/download-artifact@v4
+        with:
+          name: genshin-dialogue-autoskip-windows
+          path: dist
+
+      - name: Update auto-build tag
+        run: |
+          git tag --force auto-build "$GITHUB_SHA"
+          git push --force origin refs/tags/auto-build
+
+      - name: Create or update auto-build release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: auto-build
+          name: Auto build
+          body: Latest Windows executable built from main.
+          files: dist/genshin-dialogue-autoskip.exe
+          overwrite_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
