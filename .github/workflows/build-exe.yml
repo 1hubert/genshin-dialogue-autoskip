@@ -1,0 +1,54 @@
+name: Build Windows executable
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'autoskip_dialogue.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/build-exe.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'autoskip_dialogue.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/build-exe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install uv
+        run: python -m pip install --upgrade uv
+
+      - name: Install project dependencies
+        run: uv sync --frozen
+
+      - name: Install PyInstaller
+        run: uv pip install pyinstaller
+
+      - name: Build executable
+        run: uv run python -m PyInstaller --noconfirm --clean --onefile --console --name genshin-dialogue-autoskip --hidden-import win32timezone autoskip_dialogue.py
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: genshin-dialogue-autoskip-windows
+          path: dist/genshin-dialogue-autoskip.exe
+          if-no-files-found: error
+          retention-days: 30
