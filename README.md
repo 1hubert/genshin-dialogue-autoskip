@@ -1,5 +1,7 @@
 # Genshin Impact - Dialogue Auto-Skip
 
+[![Build Windows executable](https://github.com/silverwolfceh/genshin-dialogue-autoskip/actions/workflows/build-exe.yml/badge.svg)](https://github.com/silverwolfceh/genshin-dialogue-autoskip/actions/workflows/build-exe.yml)
+
 > **⚠️ DISCLAIMER**: Using third-party software with Genshin Impact is against the game's Terms of Service. Use this tool at your own risk. The developers of this script are not responsible for any consequences, including potential account bans.
 
 ## 📋 Table of Contents
